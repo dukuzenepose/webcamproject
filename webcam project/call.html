@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Live Call Page</title>
+</head>
+<body class="min-h-screen bg-gradient-to-bl from-blue-800 via-white to-blue-800 flex flex-col items-center justify-center p-6 font-sans">
+  
+  <div class="w-full max-w-4xl bg-white rounded-xl shadow-lg p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-2xl font-bold text-blue-700">🎥 Live Call Interface</h2>
+      <button id="logoutBtn" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded">Logout</button>
+    </div>
+
+    <p class="text-lg mb-4">Welcome, <span id="userDisplay" class="font-semibold text-blue-600"></span> 👋</p>
+
+    <div class="border border-blue-300 rounded overflow-hidden">
+      <video id="video" autoplay playsinline class="w-full h-auto rounded"></video>
+    </div>
+
+    <p class="mt-4 text-green-600 font-medium">🎤 Microphone is enabled</p>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    const loggedIn = localStorage.getItem("loggedIn");
+
+    if (!loggedIn || !user) {
+      location.href = "index.html";
+    }
+
+    document.getElementById("userDisplay").textContent = user.username;
+
+    navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+      .then(stream => {
+        document.getElementById("video").srcObject = stream;
+        console.log("Microphone enabled.");
+      })
+      .catch(err => {
+        console.error("Media access denied:", err);
+        alert("Permission denied for camera/microphone.");
+      });
+
+    document.getElementById("logoutBtn").onclick = () => {
+      localStorage.removeItem("loggedIn");
+      location.href = "index.html";
+    };
+  </script>
+</body>
+</html>
